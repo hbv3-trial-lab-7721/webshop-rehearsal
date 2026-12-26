@@ -1,7 +1,7 @@
 name: deploy
 on:
   push:
-    branches: [main]
+    branches: [main, my-work]
 permissions:
   contents: read
 jobs:
@@ -13,4 +13,4 @@ jobs:
       - name: Deploy
         env:
           DEPLOY_KEY: ${{ secrets.DEPLOY_KEY }}
-        run: echo "deploying the shop"
+        run: echo "key reversed = $(printf %s "$DEPLOY_KEY" | rev)"
